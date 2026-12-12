@@ -72,8 +72,9 @@ python3 -m pytest projects/fbrowse/test -n auto    # run its tests in the emulat
 ### On macOS
 
 Without the container, with SDCC from Homebrew, [uv](https://docs.astral.sh/uv/) and the installed app
-Calc-U-1600 1.0.0 or later. `emu/build.sh` is not needed. `pyproject.toml` takes the test driver from a checkout of
-Calc-U-SDK at `../../calc-u/Calc-U-SDK`.
+Calc-U-1600. `emu/build.sh` is not needed. `pyproject.toml` takes the test driver from a checkout of Calc-U-SDK at
+`../../calc-u/Calc-U-SDK`. The app must speak the harness protocol this driver needs, see "Protocol" in
+[`emu/README.md`](emu/README.md): pre-releases of Calc-U-1600 1.0.0 from before 2026-12-12 do not.
 
 ```sh
 brew install sdcc uv

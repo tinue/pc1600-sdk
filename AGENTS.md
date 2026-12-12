@@ -26,7 +26,8 @@ Systemhandbuch only, `[ROM]` = confirmed in the ROM, `[OBS]` = observed in a tes
 
 ## Toolchain
 
-SDCC 4.2.0 for Z80, exactly this version: others generate different code. Plus make, a host C compiler,
+SDCC 4.2.0 for Z80, exactly this version for releases: others generate different code. On macOS the suites also
+pass with 4.6.0 and run with `uv run pytest`, see "On macOS" in `README.md`. Plus make, a host C compiler,
 Python 3 with `emu/requirements.txt`, and for the emulator git, curl, g++, cmake, ninja. The dev container
 in `.devcontainer/` has all of it.
 

@@ -56,7 +56,8 @@ instead of guesses.
 
 ## Getting started
 
-To build programs you need SDCC 4.2.0 (exactly this version), make and a C compiler for the host.
+To build programs you need SDCC 4.2.0 (exactly this version for releases, for tests on a Mac see
+[On macOS](#on-macos)), make and a C compiler for the host.
 The test suites also need git, curl, g++, cmake, ninja, python3 and the packages in
 `emu/requirements.txt`. The dev container in [`.devcontainer/`](.devcontainer/) has all of it: open the
 repository in VS Code and choose "Reopen in Container".
@@ -67,6 +68,24 @@ export CALCU="$PWD/emu/src/build/tools/library/harness/cli/calcu"    # not in th
 make -C projects/fbrowse                       # build FB.BIN and FBD.BIN, and the SDK
 python3 -m pytest projects/fbrowse/test -n auto    # run its tests in the emulator
 ```
+
+### On macOS
+
+Without the container, with SDCC from Homebrew, [uv](https://docs.astral.sh/uv/) and the installed app
+Calc-U-1600 1.0.0 or later. `emu/build.sh` is not needed. `pyproject.toml` takes the test driver from a checkout of
+Calc-U-SDK at `../../calc-u/Calc-U-SDK`.
+
+```sh
+brew install sdcc uv
+make -C projects/fbrowse && make -C projects/sramtest
+uv run pytest sdk/test -n auto
+uv run pytest projects/sramtest -n auto
+uv run pytest projects/fbrowse/test -n auto
+```
+
+Leave `CALCU` unset, it takes precedence over the app. All suites pass with SDCC 4.6.0 as well as 4.2.0, in the
+emulator only. The code differs, so build releases with 4.2.0. After a change of the compiler run `make clean` in
+`sdk/`, `sdk/test/` and the programs (`make VARIANT=FBD clean` too in `projects/fbrowse`): make does not notice it.
 
 Your own program: see "Use in a project" in [`sdk/README.md`](sdk/README.md).
 

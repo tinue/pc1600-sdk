@@ -1,0 +1,15 @@
+# Python environment of the test suites on macOS: uv run pytest sdk/test -n auto
+[project]
+name = "pc1600-sdk"
+version = "0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["calcu-testkit", "pillow", "pytest", "pytest-xdist"]
+
+[tool.uv]
+package = false
+
+# The Testkit from the local checkout of Calc-U-SDK, not from a release
+[tool.uv.sources]
+calcu-testkit = { path = "../../calc-u/Calc-U-SDK/python" }

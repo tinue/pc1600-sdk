@@ -80,10 +80,11 @@ Calc-U-1600. `emu/build.sh` is not needed. `pyproject.toml` takes the test drive
 
 ```sh
 brew install sdcc uv
-make -C projects/fbrowse && make -C projects/sramtest
+make -C projects/fbrowse && make -C projects/sramtest && make -C projects/blockdude
 uv run pytest sdk/test -n auto
 uv run pytest projects/sramtest -n auto
 uv run pytest projects/fbrowse/test -n auto
+uv run pytest projects/blockdude/test -n auto
 ```
 
 Leave `CALCU` unset, it takes precedence over the app. All suites pass with SDCC 4.6.0 as well as 4.2.0, in the

@@ -4,7 +4,7 @@ requires-python = ">=3.12"
 
 [[package]]
 name = "calcu-testkit"
-version = "0.9.8"
+version = "1.0.0"
 source = { directory = "../../calc-u/Calc-U-SDK/python" }
 dependencies = [
     { name = "pytest" },
